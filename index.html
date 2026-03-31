@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Film Vault</title>
+
+  <!-- Google Fonts: Playfair Display (display/headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER — Site title and subtitle
+  ============================================================ -->
+  <header class="site-header">
+    <!-- Decorative reel-hole strip across the top -->
+    <div class="film-strip" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="header-inner">
+      <p class="header-label">A curated database</p>
+      <h1 class="site-title">The Film Vault</h1>
+      <p class="header-sub">Box-office history, directors & origins — all in one place.</p>
+    </div>
+
+    <!-- Bottom film-strip mirror -->
+    <div class="film-strip film-strip--bottom" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       CONTROLS — Search bar + filter toggle + stats
+  ============================================================ -->
+  <section class="controls" aria-label="Search and filter controls">
+    <div class="controls-inner">
+
+      <!-- Live search input -->
+      <div class="search-wrap">
+        <!-- Magnifier icon (inline SVG) -->
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="12.5" y1="12.5" x2="17" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search title, director, country…"
+          aria-label="Search films"
+          autocomplete="off"
+        />
+        <!-- Clear button — shown only when there is text -->
+        <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+      </div>
+
+      <!-- Toggle button that opens/closes the filter drawer -->
+       
+      <button class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterDrawer">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="15" height="15">
+          <line x1="2" y1="5"  x2="18" y2="5"  stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <line x1="2" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <line x1="2" y1="15" x2="18" y2="15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="7"  cy="5"  r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="13" cy="10" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="7"  cy="15" r="2.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        Filters
+        <span class="filter-badge" id="filterBadge" hidden>0</span>
+      </button> 
+
+      <!-- Live stats: how many films are visible -->
+      <p class="stats-label" id="statsLabel" aria-live="polite">Loading…</p>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+         FILTER DRAWER — slides open when filterToggle is clicked
+    ══════════════════════════════════════════════════════════ -->
+    <div class="filter-drawer" id="filterDrawer" aria-hidden="true" hidden>
+      <div class="filter-drawer-inner">
+
+        <!-- ── Filter 1: Country dropdown ─────────────────────── -->
+        <div class="filter-group">
+          <label class="filter-label" for="countrySelect">Country</label>
+          <!-- Options are populated dynamically from the dataset -->
+          <select id="countrySelect" class="filter-select" aria-label="Filter by country">
+            <option value="">All countries</option>
+          </select>
+        </div>
+
+        <!-- ── Filter 2: Decade pill buttons ──────────────────── -->
+        <div class="filter-group">
+          <span class="filter-label" id="decadeLabel">Decade</span>
+          <!-- Buttons are generated dynamically by script.js -->
+          <div class="pill-group" id="decadePills" role="group" aria-labelledby="decadeLabel"></div>
+        </div>
+
+        <!-- ── Filter 3: Box-office tier presets ──────────────── -->
+        <div class="filter-group">
+          <span class="filter-label" id="boxLabel">Box Office</span>
+          <div class="pill-group" id="boxPills" role="group" aria-labelledby="boxLabel">
+            <!-- Static presets — values parsed by script.js -->
+            <button class="pill active" data-box="all">Any</button>
+            <button class="pill" data-box="0-100">Under $100M</button>
+            <button class="pill" data-box="100-500">$100M – $500M</button>
+            <button class="pill" data-box="500-1000">$500M – $1B</button>
+            <button class="pill" data-box="1000-999999">Over $1B</button>
+          </div>
+        </div>
+
+        <!-- ── Clear-all button ───────────────────────────────── -->
+        <button class="filter-clear-all" id="clearAllFilters" hidden>
+          ✕ Clear all filters
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MAIN CONTENT — Error state OR data table
+  ============================================================ -->
+  <main class="main-content">
+
+    <!-- Shown when fetch() fails (hidden by default) -->
+    <div class="error-state" id="errorState" hidden role="alert">
+      <div class="error-icon" aria-hidden="true">⚠</div>
+      <h2 class="error-title">Could not load film data</h2>
+      <p class="error-body" id="errorMessage">An unknown error occurred.</p>
+      <p class="error-hint">
+        If you're opening this file directly in a browser (<code>file://</code>),
+        fetch is blocked by CORS. Run a local server instead — see the note at the
+        bottom of this page.
+      </p>
+    </div>
+
+    <!-- Loading skeleton — visible while data is fetching -->
+    <div class="loading-state" id="loadingState" aria-label="Loading films…">
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+      <div class="skeleton-row" aria-hidden="true"></div>
+    </div>
+
+    <!-- Table wrapper (hidden until data loads) -->
+    <div class="table-wrap" id="tableWrap" hidden>
+      <table class="films-table" id="filmsTable" aria-label="Films database">
+
+        <!-- Column headers — each [data-col] drives sort logic in script.js -->
+        <thead>
+          <tr>
+            <th scope="col" data-col="title"        class="col-title th-sortable">
+              Title <span class="sort-arrow" aria-hidden="true"></span>
+            </th>
+            <th scope="col" data-col="release_year" class="col-year th-sortable">
+              Year <span class="sort-arrow" aria-hidden="true"></span>
+            </th>
+            <th scope="col" data-col="director"     class="col-director th-sortable">
+              Director <span class="sort-arrow" aria-hidden="true"></span>
+            </th>
+            <th scope="col" data-col="box_office"   class="col-box th-sortable">
+              Box Office <span class="sort-arrow" aria-hidden="true"></span>
+            </th>
+            <th scope="col" data-col="country"      class="col-country th-sortable">
+              Country <span class="sort-arrow" aria-hidden="true"></span>
+            </th>
+          </tr>
+        </thead>
+
+        <!-- <tbody> is populated dynamically by script.js -->
+        <tbody id="filmsBody"></tbody>
+      </table>
+
+      <!-- Shown when search returns zero results -->
+      <p class="no-results" id="noResults" hidden>No films match your search.</p>
+    </div>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER — Local-dev note + credit
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <!-- ── How to run locally ────────────────────────────── -->
+      <details class="local-note">
+        <summary>🛠 Running locally? Read this if fetch fails.</summary>
+        <p>
+          Browsers block <code>fetch()</code> when you open an HTML file directly
+          via <code>file://</code> (CORS restriction). Serve the folder with any
+          simple static server:
+        </p>
+        <ul>
+          <li><strong>Python 3</strong> — <code>python -m http.server 8080</code></li>
+          <li><strong>Node / npx</strong> — <code>npx serve .</code></li>
+          <li><strong>Node / npx (alt)</strong> — <code>npx http-server . -p 8080</code></li>
+          <li><strong>VS Code</strong> — install the <em>Live Server</em> extension and click "Go Live".</li>
+        </ul>
+        <p>Then open <code>http://localhost:8080</code> in your browser.</p>
+      </details>
+
+      <p class="footer-credit">The Film Vault · Built with plain HTML / CSS / JS</p>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript — loaded as a module so top-level await is available -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

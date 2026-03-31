@@ -1,0 +1,502 @@
+[
+  {
+    "id": 101,
+    "title": "Avatar",
+    "release_year": 2009,
+    "director": "James Cameron",
+    "box_office": 2923710708.0,
+    "box_office_raw": "$2,923,710,708",
+    "country": "United States United Kingdom",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avatar_(2009_film)"
+  },
+  {
+    "id": 102,
+    "title": "Avengers: Endgame",
+    "release_year": 2019,
+    "director": "Anthony Russo Joe Russo",
+    "box_office": 2797501328.0,
+    "box_office_raw": "$2,797,501,328",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+  },
+  {
+    "id": 103,
+    "title": "Avatar: The Way of Water",
+    "release_year": 2022,
+    "director": "James Cameron",
+    "box_office": 2334484620.0,
+    "box_office_raw": "$2,334,484,620",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avatar:_The_Way_of_Water"
+  },
+  {
+    "id": 104,
+    "title": "Titanic",
+    "release_year": 1997,
+    "director": "James Cameron",
+    "box_office": 2257906828.0,
+    "box_office_raw": "T $2,257,906,828",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+  },
+  {
+    "id": 105,
+    "title": "Ne Zha 2",
+    "release_year": 2025,
+    "director": "Jiaozi",
+    "box_office": 2215690000.0,
+    "box_office_raw": "NZ $2,215,690,000",
+    "country": "China",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Ne_Zha_2"
+  },
+  {
+    "id": 106,
+    "title": "Star Wars: The Force Awakens",
+    "release_year": 2015,
+    "director": "J. J. Abrams",
+    "box_office": 2068223624.0,
+    "box_office_raw": "$2,068,223,624",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Awakens"
+  },
+  {
+    "id": 107,
+    "title": "Avengers: Infinity War",
+    "release_year": 2018,
+    "director": "Anthony Russo Joe Russo",
+    "box_office": 2048359754.0,
+    "box_office_raw": "$2,048,359,754",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War"
+  },
+  {
+    "id": 108,
+    "title": "Spider-Man: No Way Home",
+    "release_year": 2021,
+    "director": "Jon Watts",
+    "box_office": 1922598800.0,
+    "box_office_raw": "SM $1,922,598,800",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home"
+  },
+  {
+    "id": 109,
+    "title": "Zootopia 2 †",
+    "release_year": 2025,
+    "director": "Jared Bush Byron Howard",
+    "box_office": 1866630453.0,
+    "box_office_raw": "$1,866,630,453",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Zootopia_2"
+  },
+  {
+    "id": 110,
+    "title": "Inside Out 2",
+    "release_year": 2024,
+    "director": "Kelsey Mann",
+    "box_office": 1698863816.0,
+    "box_office_raw": "$1,698,863,816",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Inside_Out_2"
+  },
+  {
+    "id": 111,
+    "title": "Jurassic World",
+    "release_year": 2015,
+    "director": "Colin Trevorrow",
+    "box_office": 1671537444.0,
+    "box_office_raw": "$1,671,537,444",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Jurassic_World"
+  },
+  {
+    "id": 112,
+    "title": "The Lion King",
+    "release_year": 2019,
+    "director": "Jon Favreau",
+    "box_office": 1656943394.0,
+    "box_office_raw": "$1,656,943,394",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Lion_King_(2019_film)"
+  },
+  {
+    "id": 113,
+    "title": "The Avengers",
+    "release_year": 2012,
+    "director": "Joss Whedon",
+    "box_office": 1518815515.0,
+    "box_office_raw": "$1,518,815,515",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": 114,
+    "title": "Furious 7",
+    "release_year": 2015,
+    "director": "James Wan",
+    "box_office": 1515341399.0,
+    "box_office_raw": "$1,515,341,399",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Furious_7"
+  },
+  {
+    "id": 115,
+    "title": "Top Gun: Maverick",
+    "release_year": 2022,
+    "director": "Joseph Kosinski",
+    "box_office": 1495696292.0,
+    "box_office_raw": "$1,495,696,292",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick"
+  },
+  {
+    "id": 116,
+    "title": "Avatar: Fire and Ash †",
+    "release_year": 2025,
+    "director": "James Cameron",
+    "box_office": 1485825293.0,
+    "box_office_raw": "$1,485,825,293",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avatar:_Fire_and_Ash"
+  },
+  {
+    "id": 117,
+    "title": "Frozen 2",
+    "release_year": 2019,
+    "director": "Chris Buck Jennifer Lee",
+    "box_office": 1450026933.0,
+    "box_office_raw": "$1,450,026,933",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Frozen_2"
+  },
+  {
+    "id": 118,
+    "title": "Barbie",
+    "release_year": 2023,
+    "director": "Greta Gerwig",
+    "box_office": 1447138421.0,
+    "box_office_raw": "$1,447,138,421",
+    "country": "United States United Kingdom",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Barbie_(film)"
+  },
+  {
+    "id": 119,
+    "title": "Avengers: Age of Ultron",
+    "release_year": 2015,
+    "director": "Joss Whedon",
+    "box_office": 1402809540.0,
+    "box_office_raw": "$1,402,809,540",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron"
+  },
+  {
+    "id": 120,
+    "title": "The Super Mario Bros. Movie",
+    "release_year": 2023,
+    "director": "Aaron Horvath Michael Jelenic",
+    "box_office": 1360879735.0,
+    "box_office_raw": "$1,360,879,735",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Super_Mario_Bros._Movie"
+  },
+  {
+    "id": 121,
+    "title": "Black Panther",
+    "release_year": 2018,
+    "director": "Ryan Coogler",
+    "box_office": 1347280838.0,
+    "box_office_raw": "$1,347,280,838",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": 122,
+    "title": "Harry Potter and the Deathly Hallows – Part 2",
+    "release_year": 2011,
+    "director": "David Yates",
+    "box_office": 1342139727.0,
+    "box_office_raw": "$1,342,139,727",
+    "country": "United Kingdom United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2"
+  },
+  {
+    "id": 123,
+    "title": "Deadpool & Wolverine",
+    "release_year": 2024,
+    "director": "Shawn Levy",
+    "box_office": 1338073645.0,
+    "box_office_raw": "$1,338,073,645",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": 124,
+    "title": "Star Wars: The Last Jedi",
+    "release_year": 2017,
+    "director": "Rian Johnson",
+    "box_office": 1332539889.0,
+    "box_office_raw": "$1,332,539,889",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Last_Jedi"
+  },
+  {
+    "id": 125,
+    "title": "Jurassic World: Fallen Kingdom",
+    "release_year": 2018,
+    "director": "J. A. Bayona",
+    "box_office": 1308476166.0,
+    "box_office_raw": "$1,308,476,166",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Jurassic_World:_Fallen_Kingdom"
+  },
+  {
+    "id": 126,
+    "title": "Frozen",
+    "release_year": 2013,
+    "director": "Chris Buck Jennifer Lee",
+    "box_office": 1290000000.0,
+    "box_office_raw": "F $1,290,000,000",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Frozen_(2013_film)"
+  },
+  {
+    "id": 127,
+    "title": "Beauty and the Beast",
+    "release_year": 2017,
+    "director": "Bill Condon",
+    "box_office": 1263521126.0,
+    "box_office_raw": "$1,263,521,126",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Beauty_and_the_Beast_(2017_film)"
+  },
+  {
+    "id": 128,
+    "title": "Incredibles 2",
+    "release_year": 2018,
+    "director": "Brad Bird",
+    "box_office": 1242805359.0,
+    "box_office_raw": "$1,242,805,359",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Incredibles_2"
+  },
+  {
+    "id": 130,
+    "title": "Iron Man 3",
+    "release_year": 2013,
+    "director": "Shane Black",
+    "box_office": 1214811252.0,
+    "box_office_raw": "$1,214,811,252",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+    "id": 131,
+    "title": "Minions",
+    "release_year": 2015,
+    "director": "Pierre Coffin Kyle Balda",
+    "box_office": 1159444662.0,
+    "box_office_raw": "$1,159,444,662",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Minions_(film)"
+  },
+  {
+    "id": 132,
+    "title": "Captain America: Civil War",
+    "release_year": 2016,
+    "director": "Anthony Russo Joe Russo",
+    "box_office": 1153337496.0,
+    "box_office_raw": "$1,153,337,496",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War"
+  },
+  {
+    "id": 133,
+    "title": "Aquaman",
+    "release_year": 2018,
+    "director": "James Wan",
+    "box_office": 1148528393.0,
+    "box_office_raw": "$1,148,528,393",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Aquaman_(film)"
+  },
+  {
+    "id": 134,
+    "title": "The Lord of the Rings: The Return of the King",
+    "release_year": 2003,
+    "director": "Peter Jackson",
+    "box_office": 1147997407.0,
+    "box_office_raw": "$1,147,997,407",
+    "country": "New Zealand Germany United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King"
+  },
+  {
+    "id": 135,
+    "title": "Spider-Man: Far From Home",
+    "release_year": 2019,
+    "director": "Jon Watts",
+    "box_office": 1132679685.0,
+    "box_office_raw": "$1,132,679,685",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Spider-Man:_Far_From_Home"
+  },
+  {
+    "id": 136,
+    "title": "Captain Marvel",
+    "release_year": 2019,
+    "director": "Anna Boden Ryan Fleck",
+    "box_office": 1128274794.0,
+    "box_office_raw": "$1,128,274,794",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": 137,
+    "title": "Transformers: Dark of the Moon",
+    "release_year": 2011,
+    "director": "Michael Bay",
+    "box_office": 1123794079.0,
+    "box_office_raw": "$1,123,794,079",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon"
+  },
+  {
+    "id": 138,
+    "title": "Skyfall",
+    "release_year": 2012,
+    "director": "Sam Mendes",
+    "box_office": 1108594137.0,
+    "box_office_raw": "$1,108,594,137",
+    "country": "United Kingdom United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Skyfall"
+  },
+  {
+    "id": 139,
+    "title": "Transformers: Age of Extinction",
+    "release_year": 2014,
+    "director": "Michael Bay",
+    "box_office": 1104054072.0,
+    "box_office_raw": "$1,104,054,072",
+    "country": "United States China",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Transformers:_Age_of_Extinction"
+  },
+  {
+    "id": 140,
+    "title": "The Dark Knight Rises",
+    "release_year": 2012,
+    "director": "Christopher Nolan",
+    "box_office": 1081169825.0,
+    "box_office_raw": "DKR $1,081,169,825",
+    "country": "United States United Kingdom",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises"
+  },
+  {
+    "id": 141,
+    "title": "Joker",
+    "release_year": 2019,
+    "director": "Todd Phillips",
+    "box_office": 1074458282.0,
+    "box_office_raw": "$1,074,458,282",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Joker_(2019_film)"
+  },
+  {
+    "id": 142,
+    "title": "Star Wars: The Rise of Skywalker",
+    "release_year": 2019,
+    "director": "J. J. Abrams",
+    "box_office": 1074144248.0,
+    "box_office_raw": "$1,074,144,248",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Rise_of_Skywalker"
+  },
+  {
+    "id": 143,
+    "title": "Toy Story 4",
+    "release_year": 2019,
+    "director": "Josh Cooley",
+    "box_office": 1073394593.0,
+    "box_office_raw": "$1,073,394,593",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Toy_Story_4"
+  },
+  {
+    "id": 144,
+    "title": "Toy Story 3",
+    "release_year": 2010,
+    "director": "Lee Unkrich",
+    "box_office": 1066970811.0,
+    "box_office_raw": "$1,066,970,811",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Toy_Story_3"
+  },
+  {
+    "id": 145,
+    "title": "Pirates of the Caribbean: Dead Man's Chest",
+    "release_year": 2006,
+    "director": "Gore Verbinski",
+    "box_office": 1066179747.0,
+    "box_office_raw": "$1,066,179,747",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man%27s_Chest"
+  },
+  {
+    "id": 146,
+    "title": "Moana 2",
+    "release_year": 2024,
+    "director": "David Derrick Jr. Jason Hand Dana Ledoux Miller",
+    "box_office": 1059242164.0,
+    "box_office_raw": "$1,059,242,164",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Moana_2"
+  },
+  {
+    "id": 147,
+    "title": "Rogue One: A Star Wars Story",
+    "release_year": 2016,
+    "director": "Gareth Edwards",
+    "box_office": 1057420387.0,
+    "box_office_raw": "$1,057,420,387",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Rogue_One:_A_Star_Wars_Story"
+  },
+  {
+    "id": 148,
+    "title": "Aladdin",
+    "release_year": 2019,
+    "director": "Guy Ritchie",
+    "box_office": 1050693953.0,
+    "box_office_raw": "$1,050,693,953",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Aladdin_(2019_film)"
+  },
+  {
+    "id": 149,
+    "title": "Star Wars: Episode I – The Phantom Menace",
+    "release_year": 1999,
+    "director": "George Lucas",
+    "box_office": 1046515409.0,
+    "box_office_raw": "$1,046,515,409",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace"
+  },
+  {
+    "id": 150,
+    "title": "Pirates of the Caribbean: On Stranger Tides",
+    "release_year": 2011,
+    "director": "Rob Marshall",
+    "box_office": 1045713802.0,
+    "box_office_raw": "$1,045,713,802",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides"
+  },
+  {
+    "id": 129,
+    "title": "The Fate of the Furious",
+    "release_year": 2017,
+    "director": "F. Gary Gray",
+    "box_office": 8.0,
+    "box_office_raw": "$1,238,764,765",
+    "country": "United States",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/The_Fate_of_the_Furious"
+  }
+]

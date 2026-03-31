@@ -1,0 +1,740 @@
+/* ================================================================
+   THE FILM VAULT — style.css
+   Aesthetic: cinematic / editorial — dark charcoal background,
+   warm gold accents, Playfair Display headings, DM Sans body.
+================================================================ */
+
+
+/* ── 1. CSS Custom Properties (design tokens) ─────────────────── */
+:root {
+  /* Palette */
+  --bg:           #0e0e0f;      /* near-black page background      */
+  --surface:      #161618;      /* card / table background          */
+  --surface-alt:  #1c1c1f;      /* alternating row tint             */
+  --border:       #2a2a2e;      /* subtle divider lines             */
+  --gold:         #c9a84c;      /* primary accent — warm gold       */
+  --gold-dim:     #9a7b34;      /* dimmer gold for hover states     */
+  --gold-glow:    rgba(201,168,76,.18); /* soft glow for focus      */
+  --text-primary:   #f0ede6;    /* headings / emphasis              */
+  --text-secondary: #9e9b94;    /* labels, subdued copy             */
+  --text-link:      #d4aa5a;    /* Wikipedia link colour            */
+  --red:            #c0392b;    /* error accent                     */
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* Transitions */
+  --t-fast: 150ms ease;
+  --t-mid:  250ms ease;
+}
+
+
+/* ── 2. Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;               /* base for rem units              */
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Subtle noise grain overlay for tactile depth */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Smooth appearance for every element entering the DOM */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── 3. Header ─────────────────────────────────────────────────── */
+.site-header {
+  position: relative;
+  background: linear-gradient(160deg, #181610 0%, #0e0e0f 60%);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Decorative film-strip perforations along top and bottom */
+.film-strip {
+  display: none;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  background: #111;
+  border-bottom: 1px solid #000;
+}
+.film-strip--bottom {
+  border-top: 1px solid #000;
+  border-bottom: none;
+}
+.film-strip span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.header-inner {
+  padding: var(--sp-8) var(--sp-5) var(--sp-7);
+  animation: fadeUp var(--t-mid) both;
+}
+
+.header-label {
+  font-family: var(--font-body);
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: var(--sp-3);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+  /* Gold shimmer on the first letter */
+  background: linear-gradient(90deg, var(--text-primary) 40%, var(--gold) 55%, var(--text-primary) 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+.header-sub {
+  margin-top: var(--sp-3);
+  font-size: .95rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+
+/* ── 4. Controls bar ───────────────────────────────────────────── */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(14,14,15,.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.controls-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+}
+
+/* Search field wrapper */
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--sp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-6) var(--sp-3) calc(var(--sp-4) + 22px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: .9rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  /* Remove native search-input chrome */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-input::placeholder { color: var(--text-secondary); }
+.search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+/* Clear "✕" button inside the search field */
+.search-clear {
+  position: absolute;
+  right: var(--sp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: .8rem;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: 4px;
+  transition: color var(--t-fast);
+}
+.search-clear:hover { color: var(--text-primary); }
+
+/* Film count label on the right */
+.stats-label {
+  font-size: .8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.stats-label strong { color: var(--gold); font-weight: 500; }
+
+
+/* ── 5. Main content area ──────────────────────────────────────── */
+.main-content {
+  max-width: 1100px;
+  margin: var(--sp-7) auto;
+  padding: 0 var(--sp-5);
+}
+
+
+/* ── 6. Loading skeleton ───────────────────────────────────────── */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5) 0;
+}
+
+.skeleton-row {
+  height: 44px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface) 25%,
+    var(--surface-alt) 50%,
+    var(--surface) 75%
+  );
+  background-size: 400% 100%;
+  animation: skeletonPulse 1.6s ease infinite;
+}
+
+@keyframes skeletonPulse {
+  0%   { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+
+
+/* ── 7. Error state ────────────────────────────────────────────── */
+.error-state {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-5);
+  animation: fadeUp var(--t-mid) both;
+}
+
+.error-icon {
+  font-size: 2.8rem;
+  color: var(--red);
+  margin-bottom: var(--sp-4);
+}
+
+.error-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-3);
+}
+
+.error-body {
+  color: var(--text-secondary);
+  font-size: .95rem;
+  margin-bottom: var(--sp-4);
+}
+
+.error-hint {
+  font-size: .85rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: var(--sp-4) var(--sp-5);
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.error-hint code {
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: .82rem;
+  color: var(--gold);
+}
+
+
+/* ── 8. Table wrapper ──────────────────────────────────────────── */
+.table-wrap {
+  border-radius: 12px;
+  overflow: hidden;                /* clips rounded corners          */
+  border: 1px solid var(--border);
+  animation: fadeUp var(--t-mid) both;
+  /* Horizontal scroll on small screens */
+  overflow-x: auto;
+}
+
+/* "No results" message inside the table wrapper */
+.no-results {
+  text-align: center;
+  padding: var(--sp-8) var(--sp-5);
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+
+/* ── 9. Films table ────────────────────────────────────────────── */
+.films-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+
+/* ── thead ── */
+.films-table thead {
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--gold);
+}
+
+.films-table th {
+  padding: var(--sp-4) var(--sp-5);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;             /* overridden to pointer on .th-sortable */
+}
+
+/* Sortable column headers */
+.th-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--t-fast);
+}
+.th-sortable:hover { color: var(--text-primary); }
+
+/* Active sort column → gold header */
+.th-sortable.sort-asc,
+.th-sortable.sort-desc {
+  color: var(--gold);
+}
+
+/* Arrow indicator beside sorted column label */
+.sort-arrow { margin-left: var(--sp-1); font-size: .75rem; }
+.th-sortable.sort-asc  .sort-arrow::after { content: "↑"; }
+.th-sortable.sort-desc .sort-arrow::after { content: "↓"; }
+
+/* ── tbody rows ── */
+.films-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-fast);
+}
+
+/* Alternating zebra stripe */
+.films-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+.films-table tbody tr:nth-child(odd)  { background: var(--surface); }
+
+/* Row hover highlight with a subtle left-border flash */
+.films-table tbody tr:hover {
+  background: rgba(201,168,76,.07);
+  outline: 1px solid rgba(201,168,76,.2);
+  outline-offset: -1px;
+}
+
+/* Remove bottom border on last row */
+.films-table tbody tr:last-child { border-bottom: none; }
+
+/* Table cells */
+.films-table td {
+  padding: var(--sp-4) var(--sp-5);
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+/* ── Column-specific widths / styles ── */
+.col-title    { min-width: 220px; }
+.col-year     { width: 70px;  text-align: right; }
+.col-director { min-width: 160px; }
+.col-box      { width: 150px; text-align: right; font-variant-numeric: tabular-nums; }
+.col-country  { min-width: 120px; }
+
+/* Title cells hold the Wikipedia link */
+.film-title-link {
+  color: var(--text-link);
+  text-decoration: none;
+  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  transition: color var(--t-fast);
+  /* Underline grows in on hover */
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--t-mid), color var(--t-fast);
+}
+.film-title-link:hover {
+  color: var(--gold);
+  background-size: 100% 1px;
+}
+
+/* Year — small, subdued */
+.film-year {
+  color: var(--text-secondary);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Box office — monospaced weight for alignment */
+.film-box {
+  color: var(--text-primary);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+
+/* Country badge */
+.film-country {
+  display: inline-block;
+  padding: 2px var(--sp-3);
+  border-radius: 99px;
+  background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.2);
+  color: var(--gold-dim);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* ── 10. Footer ────────────────────────────────────────────────── */
+.site-footer {
+  margin-top: var(--sp-8);
+  border-top: 1px solid var(--border);
+  padding: var(--sp-7) var(--sp-5) var(--sp-8);
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Expandable "local dev" note */
+.local-note {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: var(--sp-4) var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+
+.local-note summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: .88rem;
+  color: var(--text-primary);
+  list-style: none;          /* hide default triangle in Firefox */
+  user-select: none;
+}
+.local-note summary::-webkit-details-marker { display: none; }  /* hide in Chrome */
+
+.local-note p, .local-note ul {
+  margin-top: var(--sp-3);
+  font-size: .85rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.local-note ul {
+  padding-left: var(--sp-5);
+}
+.local-note code {
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: .82rem;
+  color: var(--gold);
+}
+
+.footer-credit {
+  font-size: .78rem;
+  color: var(--text-secondary);
+  text-align: center;
+  letter-spacing: .05em;
+}
+
+
+/* ── 11. Responsive adjustments ────────────────────────────────── */
+
+/* Hide director column on small phones */
+@media (max-width: 600px) {
+  .col-director { display: none; }
+
+  .films-table th,
+  .films-table td {
+    padding: var(--sp-3) var(--sp-4);
+  }
+
+  .site-title {
+    font-size: 2rem;
+  }
+}
+
+/* Hide country badge text label on medium screens (keep badge) */
+@media (max-width: 860px) {
+  .col-box { width: 120px; }
+}
+
+
+/* ================================================================
+   FILTER PANEL
+================================================================ */
+
+/* ── Filter toggle button (sits in the controls bar) ─────────── */
+.filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+}
+.filter-toggle:hover {
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+/* Active state — when the drawer is open */
+.filter-toggle[aria-expanded="true"] {
+  border-color: var(--gold);
+  background: rgba(201,168,76,.08);
+  color: var(--gold);
+}
+
+/* Badge showing the count of active filters */
+.filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #0e0e0f;
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* ── Filter drawer container ──────────────────────────────────── */
+.filter-drawer {
+  /* The drawer slides down from max-height: 0 to its natural height */
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 320ms cubic-bezier(.4,0,.2,1),
+              opacity    200ms ease;
+  opacity: 0;
+  border-top: 1px solid transparent;
+}
+
+/* Open state — JS removes [hidden] and sets these via .filter-drawer--open */
+.filter-drawer--open {
+  max-height: 400px;      /* large enough for all filter rows    */
+  opacity: 1;
+  border-top-color: var(--border);
+}
+
+.filter-drawer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-5) var(--sp-7);
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* ── Individual filter group (label + control) ────────────────── */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 140px;
+}
+
+/* Shared label style above each control */
+.filter-label {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+
+/* ── Country dropdown ─────────────────────────────────────────── */
+.filter-select {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: .85rem;
+  cursor: pointer;
+  outline: none;
+  min-width: 160px;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  /* Custom dropdown arrow */
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239e9b94'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+.filter-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+/* Dropdown option styling — limited cross-browser support but helps Chromium */
+.filter-select option {
+  background: var(--surface-alt);
+  color: var(--text-primary);
+}
+
+
+/* ── Pill button group (decade + box office) ──────────────────── */
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.pill {
+  padding: 4px var(--sp-3);
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--t-fast), color var(--t-fast),
+              background var(--t-fast), transform 80ms ease;
+}
+.pill:hover {
+  border-color: var(--gold-dim);
+  color: var(--text-primary);
+}
+.pill:active { transform: scale(.95); }
+
+/* Active / selected pill */
+.pill.active {
+  background: rgba(201,168,76,.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+
+/* ── "Clear all filters" button ───────────────────────────────── */
+.filter-clear-all {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 4px var(--sp-3);
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: .78rem;
+  cursor: pointer;
+  transition: border-color var(--t-fast), color var(--t-fast);
+  white-space: nowrap;
+}
+.filter-clear-all:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+
+/* ── Responsive: stack filters vertically on small screens ───── */
+@media (max-width: 640px) {
+  .filter-drawer-inner {
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .filter-clear-all { align-self: flex-start; }
+  .controls-inner { gap: var(--sp-3); }
+  .filter-toggle span:not(.filter-badge) { display: none; } /* show icon only */
+}
